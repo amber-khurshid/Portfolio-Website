@@ -1,9 +1,12 @@
 import type { NextConfig } from 'next';
 
+const isGithubPages = process.env.GITHUB_ACTIONS === 'true';
+const repoName = '/Portfolio-Website';
+
 const nextConfig: NextConfig = {
   output: 'export',
-  basePath: process.env.NODE_ENV === 'production' ? '/amber-portfolio' : '',
-  assetPrefix: process.env.NODE_ENV === 'production' ? '/amber-portfolio/' : undefined,
+  basePath: isGithubPages ? repoName : '',
+  assetPrefix: isGithubPages ? `${repoName}/` : undefined,
   images: {
     unoptimized: true,
   },
