@@ -18,10 +18,10 @@ const config: Config = {
         'accent-foreground': 'hsl(var(--accent-foreground))',
       },
       boxShadow: {
-        glow: '0 0 0 1px rgba(255,255,255,0.06), 0 20px 80px rgba(99,102,241,0.22)',
+        glow: '0 0 0 1px rgba(34,211,238,0.10), 0 20px 80px rgba(56,189,248,0.18), 0 18px 40px rgba(168,85,247,0.14)',
       },
       backgroundImage: {
-        'hero-radial': 'radial-gradient(circle at top, rgba(99,102,241,0.24), transparent 35%), radial-gradient(circle at right, rgba(14,165,233,0.18), transparent 25%), radial-gradient(circle at left, rgba(168,85,247,0.18), transparent 25%)',
+        'hero-radial': 'radial-gradient(circle at top, rgba(56,189,248,0.24), transparent 35%), radial-gradient(circle at right, rgba(168,85,247,0.16), transparent 25%), radial-gradient(circle at left, rgba(16,185,129,0.12), transparent 25%)',
       },
       keyframes: {
         float: {

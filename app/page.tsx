@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { LucideIcon } from 'lucide-react';
 import {
   ArrowUpRight,
@@ -26,6 +27,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import Reveal from '@/components/reveal';
+import ScrollProgress from '@/components/scroll-progress';
 
 const contact = {
   email: 'amberkhurshidraja@gmail.com',
@@ -33,13 +35,15 @@ const contact = {
   location: 'Islamabad, Pakistan',
 };
 
+const profileImage = '/profile_picture.jpg';
+
 const education = [
   {
     school: 'FAST – National University of Computer and Emerging Sciences',
     degree: 'BS in Artificial Intelligence',
     period: 'Aug 2022 – Jun 2026',
     details:
-      'Data Structures, Database Systems, Operating Systems, Artificial Intelligence, Machine Learning, Artificial Neural Networks, Big Data Analytics, Computer Vision,Generative AI,  Embedded Artificial Intelligence, Natural Language Processing.',
+      'Data Structures, Database Systems, Operating Systems, Artificial Intelligence,Generative AI, Machine Learning, Artificial Neural Networks, Big Data Analytics, Computer Vision,Generative AI,  Embedded Artificial Intelligence, Natural Language Processing.',
   },
 ];
 
@@ -130,7 +134,7 @@ const projects = [
       'Built with Python, Hugging Face, FastAPI, SHAP, LIME, Random Forest, XGBoost, and pyngrok.',
     ],
     codeUrl: 'https://github.com/amber-khurshid/PhishShield-XAI',
-    demoUrl: '#',
+    
   },
 ];
 
@@ -180,19 +184,15 @@ const languages = ['Urdu', 'English'];
 function SectionTitle({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
   return (
     <div className="max-w-3xl">
-      <p className="text-sm font-medium uppercase tracking-[0.3em] text-cyan-300">{eyebrow}</p>
-      <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{title}</h2>
+      <p className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-1 text-sm font-medium uppercase tracking-[0.3em] text-cyan-200">
+        {eyebrow}
+      </p>
+      <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+        <span className="bg-gradient-to-r from-cyan-200 via-sky-300 to-violet-300 bg-clip-text text-transparent">
+          {title}
+        </span>
+      </h2>
       <p className="mt-4 text-lg leading-8 text-slate-300">{description}</p>
-    </div>
-  );
-}
-
-function MiniCard({ icon: Icon, title, text }: { icon: LucideIcon; title: string; text: string }) {
-  return (
-    <div className="rounded-3xl border border-white/10 bg-white/5 p-4">
-      <Icon className="h-6 w-6 text-cyan-300" />
-      <p className="mt-4 text-sm text-slate-400">{title}</p>
-      <p className="mt-1 font-semibold text-white">{text}</p>
     </div>
   );
 }
@@ -300,12 +300,16 @@ function ProjectLink({
 
 export default function Home() {
   return (
-    <main>
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
+    <main className="relative isolate">
+      <ScrollProgress />
+      <div className="site-grid" />
+      <div className="site-aurora" />
+
+      <header className="sticky top-0 z-50 border-b border-cyan-300/10 bg-slate-950/55 backdrop-blur-2xl">
         <div className="container mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <Link href="#top" className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-2xl border border-white/10 bg-white/5 text-sm font-semibold text-white shadow-glow">
-              AK
+            <span className="relative grid h-11 w-11 overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-glow">
+              <Image src={profileImage} alt="Amber Khurshid profile picture" fill className="object-cover" sizes="44px" priority />
             </span>
             <span className="hidden sm:block">
               <span className="block text-sm font-semibold text-white">Amber Khurshid</span>
@@ -314,11 +318,11 @@ export default function Home() {
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
-            <a href="#about" className="transition hover:text-white">About</a>
-            <a href="#education" className="transition hover:text-white">Education</a>
-            <a href="#experience" className="transition hover:text-white">Experience</a>
-            <a href="#projects" className="transition hover:text-white">Projects</a>
-            <a href="#contact" className="transition hover:text-white">Contact</a>
+            <a href="#about" className="transition hover:text-cyan-200">About</a>
+            <a href="#education" className="transition hover:text-cyan-200">Education</a>
+            <a href="#experience" className="transition hover:text-cyan-200">Experience</a>
+            <a href="#projects" className="transition hover:text-cyan-200">Projects</a>
+            <a href="#contact" className="transition hover:text-cyan-200">Contact</a>
           </nav>
 
           <a
@@ -334,10 +338,12 @@ export default function Home() {
       <section id="top" className="relative overflow-hidden">
         <div className="absolute inset-0 bg-hero-radial opacity-90" />
         <div className="absolute left-1/2 top-10 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-500/10 blur-3xl animate-float" />
+        <div className="absolute right-[-4rem] top-32 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl animate-float" style={{ animationDelay: '1.5s' }} />
+        <div className="absolute left-10 bottom-10 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl animate-float" style={{ animationDelay: '3s' }} />
         <div className="container mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
             <Reveal>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300 shadow-lg">
+              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-sm text-cyan-100 shadow-lg shadow-cyan-500/10">
                 <Sparkles className="h-4 w-4 text-cyan-300" />
                 AI Engineer • Data Science Intern • Machine Learning Developer
               </div>
@@ -354,14 +360,14 @@ export default function Home() {
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-100"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:-translate-y-0.5 hover:shadow-cyan-400/30"
                 >
                   View Projects
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-400/10 px-6 py-3 text-sm font-semibold text-violet-100 transition hover:-translate-y-0.5 hover:bg-violet-400/15"
                 >
                   Contact
                   <Mail className="h-4 w-4" />
@@ -374,8 +380,8 @@ export default function Home() {
                   { label: 'Education', value: 'FAST NUCES' },
                   { label: 'Availability', value: 'Open to opportunities' },
                 ].map((item) => (
-                  <div key={item.label} className="glass rounded-3xl p-5 shadow-xl">
-                    <div className="text-sm text-slate-400">{item.label}</div>
+                  <div key={item.label} className="glass rounded-3xl p-5 shadow-xl transition hover:-translate-y-1 hover:border-cyan-300/25">
+                    <div className="text-sm text-cyan-200/80">{item.label}</div>
                     <div className="mt-2 text-lg font-semibold text-white">{item.value}</div>
                   </div>
                 ))}
@@ -391,16 +397,52 @@ export default function Home() {
                       <p className="text-sm text-slate-400">Profile Snapshot</p>
                       <h2 className="text-xl font-semibold text-white">AI Engineer Portfolio</h2>
                     </div>
-                    <div className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300">
-                      Ready to deploy
+                    <div className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300 animate-pulseSoft">
+                      Open for opportunities
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex flex-col items-center rounded-[2rem] border border-white/10 bg-white/5 px-6 py-8 text-center">
+                    <div className="relative h-56 w-56 overflow-hidden rounded-full border border-white/10 bg-slate-950 p-2 shadow-[0_20px_80px_rgba(34,211,238,0.16)] sm:h-64 sm:w-64">
+                      <Image
+                        src={profileImage}
+                        alt="Amber Khurshid profile picture"
+                        fill
+                        className="rounded-full object-cover"
+                        sizes="(max-width: 640px) 224px, 256px"
+                        priority
+                      />
+                    </div>
+                    <div className="mt-5">
+                      <p className="text-sm uppercase tracking-[0.3em] text-cyan-300">Profile Picture</p>
+                      <h3 className="mt-2 text-2xl font-semibold text-white">Amber Khurshid</h3>
+                      <p className="mt-2 text-sm leading-6 text-slate-300">
+                        AI engineer focused on generative AI, machine learning, and computer vision.
+                      </p>
                     </div>
                   </div>
 
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <MiniCard icon={BrainCircuit} title="Generative AI" text="LangChain, LangGraph, HuggingFace, Mistral-7B" />
-                    <MiniCard icon={Eye} title="Computer Vision" text="Image-based training, inference, and diagnostics" />
-                    <MiniCard icon={Cpu} title="Machine Learning" text="Classification, preprocessing, evaluation, deployment" />
-                    <MiniCard icon={Bot} title="Agentic AI" text="RAG systems, workflows, automation, and orchestration" />
+                    <div className="rounded-3xl border border-cyan-300/20 bg-cyan-300/5 p-4 transition hover:-translate-y-1 hover:bg-cyan-300/10">
+                      <BrainCircuit className="h-6 w-6 text-cyan-300" />
+                      <p className="mt-4 text-sm text-cyan-200/80">Generative AI</p>
+                      <p className="mt-1 font-semibold text-white">LangChain, LangGraph, HuggingFace, Mistral-7B</p>
+                    </div>
+                    <div className="rounded-3xl border border-violet-300/20 bg-violet-300/5 p-4 transition hover:-translate-y-1 hover:bg-violet-300/10">
+                      <Eye className="h-6 w-6 text-violet-300" />
+                      <p className="mt-4 text-sm text-violet-200/80">Computer Vision</p>
+                      <p className="mt-1 font-semibold text-white">Image-based training, inference, and diagnostics</p>
+                    </div>
+                    <div className="rounded-3xl border border-emerald-300/20 bg-emerald-300/5 p-4 transition hover:-translate-y-1 hover:bg-emerald-300/10">
+                      <Cpu className="h-6 w-6 text-emerald-300" />
+                      <p className="mt-4 text-sm text-emerald-200/80">Machine Learning</p>
+                      <p className="mt-1 font-semibold text-white">Classification, preprocessing, evaluation, deployment</p>
+                    </div>
+                    <div className="rounded-3xl border border-fuchsia-300/20 bg-fuchsia-300/5 p-4 transition hover:-translate-y-1 hover:bg-fuchsia-300/10">
+                      <Bot className="h-6 w-6 text-fuchsia-300" />
+                      <p className="mt-4 text-sm text-fuchsia-200/80">Agentic AI</p>
+                      <p className="mt-1 font-semibold text-white">RAG systems, workflows, automation, and orchestration</p>
+                    </div>
                   </div>
 
                   <div className="mt-6 rounded-3xl border border-white/10 bg-gradient-to-br from-white/8 to-white/3 p-5">
@@ -441,8 +483,8 @@ export default function Home() {
               { icon: GraduationCap, title: 'AI graduate', text: 'BS in Artificial Intelligence from FAST, completed in 2026.' },
               { icon: Briefcase, title: 'Internship experience', text: 'Netsol Technologies and Bytewise Limited experience in AI and ML workflows.' },
               { icon: Trophy, title: 'Product-oriented builder', text: 'Projects span CPQ, health tech, NLP, computer vision, and cybersecurity.' },
-            ].map((item) => (
-              <Reveal key={item.title}>
+            ].map((item, index) => (
+              <Reveal key={item.title} delay={index * 120}>
                 <div className="glass h-full rounded-[1.75rem] p-6 shadow-xl transition hover:-translate-y-1 hover:border-cyan-400/30">
                   <item.icon className="h-8 w-8 text-cyan-300" />
                   <h3 className="mt-5 text-xl font-semibold text-white">{item.title}</h3>
@@ -465,8 +507,8 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-10 grid gap-6">
-            {education.map((item) => (
-              <Reveal key={item.school}>
+            {education.map((item, index) => (
+              <Reveal key={item.school} delay={index * 120}>
                 <div className="glass rounded-[1.75rem] p-6 shadow-xl">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
@@ -496,8 +538,8 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-10 grid gap-6">
-            {experience.map((item) => (
-              <Reveal key={item.company}>
+            {experience.map((item, index) => (
+              <Reveal key={item.company} delay={index * 120}>
                 <article className="glass rounded-[1.75rem] p-6 shadow-xl">
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
@@ -532,10 +574,10 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {projects.map((project) => {
+            {projects.map((project, index) => {
               const Icon = project.icon;
               return (
-                <Reveal key={project.name}>
+                <Reveal key={project.name} delay={index * 120}>
                   <article className="glass flex h-full flex-col rounded-[1.75rem] p-6 shadow-xl transition hover:-translate-y-1 hover:border-cyan-400/30">
                     <div className="flex items-center justify-between gap-4">
                       <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200">
@@ -581,8 +623,8 @@ export default function Home() {
           </Reveal>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {skills.map((group) => (
-              <Reveal key={group.title}>
+            {skills.map((group, index) => (
+              <Reveal key={group.title} delay={index * 120}>
                 <div className="glass h-full rounded-[1.75rem] p-6 shadow-xl">
                   <div className="flex items-center gap-3">
                     <group.icon className="h-6 w-6 text-cyan-300" />
@@ -615,8 +657,8 @@ export default function Home() {
                   <h3 className="text-xl font-semibold text-white">Licenses & Certifications</h3>
                 </div>
                 <div className="mt-6 space-y-3">
-                  {certifications.map((item) => (
-                    <div key={item} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-slate-200">
+                  {certifications.map((item, index) => (
+                    <div key={item} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-slate-200" style={{ transitionDelay: `${index * 100}ms` }}>
                       {item}
                     </div>
                   ))}
@@ -629,7 +671,7 @@ export default function Home() {
                   <h3 className="text-xl font-semibold text-white">Languages</h3>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  {languages.map((item) => (
+                  {languages.map((item, index) => (
                     <span key={item} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200">
                       {item}
                     </span>

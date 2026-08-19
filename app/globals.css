@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --background: 222 47% 6%;
+  --background: 224 45% 6%;
   --foreground: 210 40% 98%;
-  --card: 222 47% 10%;
+  --card: 224 40% 10%;
   --card-foreground: 210 40% 98%;
-  --border: 217 33% 18%;
-  --accent: 221 83% 53%;
-  --accent-foreground: 210 40% 98%;
+  --border: 223 30% 20%;
+  --accent: 190 95% 45%;
+  --accent-foreground: 224 45% 6%;
 }
 
 * {
@@ -17,7 +17,7 @@
 }
 
 html {
-  background: rgb(2 6 23);
+  background: rgb(3 7 18);
 }
 
 body {
@@ -25,11 +25,79 @@ body {
   min-height: 100vh;
   color: rgb(226 232 240);
   background:
-    radial-gradient(circle at top, rgba(99, 102, 241, 0.18), transparent 28%),
-    radial-gradient(circle at right top, rgba(14, 165, 233, 0.16), transparent 22%),
-    radial-gradient(circle at left bottom, rgba(168, 85, 247, 0.12), transparent 24%),
-    rgb(2 6 23);
+    radial-gradient(circle at top, rgba(56, 189, 248, 0.22), transparent 24%),
+    radial-gradient(circle at 85% 10%, rgba(168, 85, 247, 0.20), transparent 22%),
+    radial-gradient(circle at left bottom, rgba(16, 185, 129, 0.12), transparent 28%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 1));
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::selection {
+  background: rgba(34, 211, 238, 0.28);
+  color: white;
+}
+
+body::before,
+body::after,
+.site-grid {
+  pointer-events: none;
+}
+
+.site-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, black 48%, transparent 100%);
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: auto;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(70px);
+  opacity: 0.65;
+}
+
+body::before {
+  top: 8rem;
+  left: -4rem;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.18);
+  animation: drift 14s ease-in-out infinite;
+}
+
+body::after {
+  right: -3rem;
+  bottom: 5rem;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 9999px;
+  background: rgba(168, 85, 247, 0.16);
+  animation: drift 18s ease-in-out infinite reverse;
+}
+
+.site-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.10), transparent 22%),
+    radial-gradient(circle at 80% 15%, rgba(168, 85, 247, 0.10), transparent 24%),
+    radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.07), transparent 22%);
+  filter: blur(22px);
+  animation: gradientShift 16s ease-in-out infinite;
 }
 
 ::selection {
@@ -43,10 +111,36 @@ body {
   }
 
   .glass {
-    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+    @apply border border-cyan-300/15 bg-white/5 backdrop-blur-xl;
+    background-image:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.05) 52%, rgba(255, 255, 255, 0.03)),
+      linear-gradient(135deg, rgba(34, 211, 238, 0.08), rgba(168, 85, 247, 0.06));
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 24px 80px rgba(15, 23, 42, 0.35);
   }
 
   .container-padding {
     @apply px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.08);
+  }
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.06);
+    opacity: 0.85;
   }
 }
