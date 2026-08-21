@@ -14,7 +14,8 @@ const slides = [
       <div className="flex flex-col items-center text-center">
         <div className="relative h-56 w-56 overflow-hidden rounded-full border border-white/10 bg-slate-950 p-2 shadow-[0_20px_80px_rgba(34,211,238,0.18)] sm:h-64 sm:w-64">
           <Image
-            src="/profile_picture.jpg"
+            src="/public/profile_picture.jpeg"
+            
             alt="Amber Khurshid profile picture"
             fill
             className="rounded-full object-cover"
