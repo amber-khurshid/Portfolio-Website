@@ -1,24 +1,27 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Inter, Outfit } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
 
-const geistSans = Geist({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-geist-sans',
+  variable: '--font-inter',
+  display: 'swap',
 });
 
-const geistMono = Geist_Mono({
+const outfit = Outfit({
   subsets: ['latin'],
-  variable: '--font-geist-mono',
+  variable: '--font-outfit',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'Amber Khurshid - AI Engineer Portfolio',
-  description: 'A modern, responsive portfolio website showcasing AI, machine learning, and computer vision expertise.',
+  title: 'Amber Khurshid – AI Engineer Portfolio',
+  description:
+    'BS in AI from FAST NUCES. Hands-on experience in Generative AI, machine learning, computer vision, and explainable AI. Open to opportunities.',
   metadataBase: new URL('https://amberkhurshid.github.io'),
   openGraph: {
-    title: 'Amber Khurshid - AI Engineer Portfolio',
+    title: 'Amber Khurshid – AI Engineer Portfolio',
     description: 'AI Engineer portfolio built with Next.js and Tailwind CSS.',
     url: 'https://amberkhurshid.github.io/amber-portfolio',
     siteName: 'Amber Khurshid Portfolio',
@@ -33,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${geistSans.variable} ${geistMono.variable} bg-background text-foreground antialiased`}>
+      <body className={`${inter.variable} ${outfit.variable} bg-background text-foreground antialiased`} suppressHydrationWarning>
         {children}
       </body>
     </html>

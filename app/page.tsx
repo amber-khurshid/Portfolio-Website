@@ -25,6 +25,10 @@ import {
   Wand2,
   FileText,
   BookOpen,
+  ExternalLink,
+  ChevronRight,
+  Star,
+  Zap,
 } from 'lucide-react';
 import Reveal from '@/components/reveal';
 import ScrollProgress from '@/components/scroll-progress';
@@ -35,7 +39,7 @@ const contact = {
   location: 'Islamabad, Pakistan',
 };
 
-const profileImage = '/profile_picture.jpg';
+const profileImage = '/profile_picture.jpeg';
 
 const education = [
   {
@@ -43,7 +47,7 @@ const education = [
     degree: 'BS in Artificial Intelligence',
     period: 'Aug 2022 – Jun 2026',
     details:
-      'Data Structures, Database Systems, Operating Systems, Artificial Intelligence,Generative AI, Machine Learning, Artificial Neural Networks, Big Data Analytics, Computer Vision,Generative AI,  Embedded Artificial Intelligence, Natural Language Processing.',
+      'Data Structures, Database Systems, Operating Systems, Artificial Intelligence, Generative AI, Machine Learning, Artificial Neural Networks, Big Data Analytics, Computer Vision, Embedded Artificial Intelligence, Natural Language Processing.',
   },
 ];
 
@@ -52,6 +56,7 @@ const experience = [
     company: 'Netsol Technologies',
     role: 'AI / Data Science Intern',
     period: 'Internship',
+    color: 'cyan',
     bullets: [
       'Worked on real-world applications of Generative AI for intelligent, data-driven solutions.',
       'Built, trained, and evaluated models using core Machine Learning techniques.',
@@ -66,6 +71,7 @@ const experience = [
     company: 'Bytewise Limited',
     role: 'Machine Learning Intern',
     period: 'Internship',
+    color: 'violet',
     bullets: [
       'Strengthened Python through hands-on practice, problem-solving, scripting, and data structures.',
       'Built a Heart Disease Prediction System with StandardScaler, Logistic Regression, Random Forest, and TensorFlow/Keras models reaching up to 98% accuracy.',
@@ -82,6 +88,7 @@ const projects = [
     name: 'ConfiguraX – AI-Powered CPQ Platform',
     tag: 'Final Year Project',
     icon: Bot,
+    accent: 'cyan',
     description:
       'A universal CPQ SaaS platform featuring neurosymbolic AI for automated rule generation using GPT-4 and LangChain.',
     bullets: [
@@ -95,9 +102,10 @@ const projects = [
     demoUrl: '#',
   },
   {
-    name: 'University Management System and Student Services',
+    name: 'University Management System',
     tag: 'Web Application',
     icon: Briefcase,
+    accent: 'violet',
     description:
       'A system to streamline academic administration and faculty–student communication.',
     bullets: ['Student, course, and faculty management modules.', 'Built with PHP, JavaScript, HTML, CSS, and MySQL.'],
@@ -108,24 +116,27 @@ const projects = [
     name: 'Pneumonia Detection from Chest X-rays',
     tag: 'Computer Vision',
     icon: Eye,
+    accent: 'emerald',
     description: 'A deep learning model for pneumonia detection from chest X-ray images.',
     bullets: ['Improved diagnostic support with real-time inference.', 'Computer vision and deep learning workflow.'],
     codeUrl: 'https://github.com/amber-khurshid/Pneumonia_Detection',
     demoUrl: '#',
   },
   {
-    name: 'Multi-Class Hand Sign Language Classification',
+    name: 'Hand Sign Language Classification',
     tag: 'Machine Learning',
     icon: Layers3,
+    accent: 'sky',
     description: 'A machine learning model for accurate recognition of sign language gestures.',
     bullets: ['Built using Python and machine learning libraries.', 'Focused on robust gesture recognition.'],
     codeUrl: 'https://github.com/amber-khurshid/Multi-Class-Classification-of-Hand-Sign-Language',
     demoUrl: '#',
   },
   {
-    name: 'Adversarial Phishing Detection Real-Time XAI API',
+    name: 'Adversarial Phishing Detection XAI API',
     tag: 'Cybersecurity / XAI',
     icon: ScanSearch,
+    accent: 'fuchsia',
     description:
       'A real-time phishing detection API using a transformer, Random Forest, and XGBoost with explainability.',
     bullets: [
@@ -134,7 +145,7 @@ const projects = [
       'Built with Python, Hugging Face, FastAPI, SHAP, LIME, Random Forest, XGBoost, and pyngrok.',
     ],
     codeUrl: 'https://github.com/amber-khurshid/PhishShield-XAI',
-    
+    demoUrl: '#',
   },
 ];
 
@@ -142,32 +153,38 @@ const skills = [
   {
     title: 'Languages',
     icon: Code2,
+    accent: 'cyan',
     items: ['Python', 'C', 'C++', 'JavaScript', 'Shell Scripting'],
   },
   {
     title: 'AI / ML',
     icon: BrainCircuit,
+    accent: 'violet',
     items: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'Generative AI'],
   },
   {
     title: 'Frameworks',
     icon: Layers3,
-    items: ['TensorFlow', 'Scikit-learn', 'Streamlit'],
+    accent: 'sky',
+    items: ['TensorFlow', 'Scikit-learn', 'Streamlit', 'FastAPI', 'LangChain'],
   },
   {
     title: 'Data & Visualization',
     icon: MonitorSmartphone,
-    items: ['SQL', 'pandas', 'NumPy', 'Matplotlib', 'Power BI'],
+    accent: 'emerald',
+    items: ['SQL', 'pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Power BI'],
   },
   {
-    title: 'Tools',
+    title: 'Tools & Platforms',
     icon: Server,
-    items: ['Jupyter Notebook', 'Anaconda', 'VS Code', 'Git', 'GitHub', 'Cursor', 'Claude Code', 'Openclaw', 'NanoClaw'],
+    accent: 'amber',
+    items: ['Jupyter', 'Anaconda', 'VS Code', 'Git', 'GitHub', 'Cursor'],
   },
   {
-    title: 'AI Development Tools',
+    title: 'AI Dev Tools',
     icon: Wand2,
-    items: ['Agentic coding assistants', 'LLM-based development workflows', 'Claude', 'Cursor', 'OpenAI tools'],
+    accent: 'fuchsia',
+    items: ['LangGraph', 'FAISS', 'HuggingFace', 'Claude', 'OpenAI API', 'SHAP', 'LIME'],
   },
 ];
 
@@ -181,18 +198,26 @@ const certifications = [
 
 const languages = ['Urdu', 'English'];
 
+const accentMap: Record<string, { border: string; bg: string; text: string; glow: string; dot: string }> = {
+  cyan:    { border: 'border-cyan-400/20',    bg: 'bg-cyan-400/8',    text: 'text-cyan-300',    glow: 'shadow-cyan-500/10',   dot: 'bg-cyan-400' },
+  violet:  { border: 'border-violet-400/20',  bg: 'bg-violet-400/8',  text: 'text-violet-300',  glow: 'shadow-violet-500/10', dot: 'bg-violet-400' },
+  emerald: { border: 'border-emerald-400/20', bg: 'bg-emerald-400/8', text: 'text-emerald-300', glow: 'shadow-emerald-500/10',dot: 'bg-emerald-400' },
+  sky:     { border: 'border-sky-400/20',     bg: 'bg-sky-400/8',     text: 'text-sky-300',     glow: 'shadow-sky-500/10',    dot: 'bg-sky-400' },
+  fuchsia: { border: 'border-fuchsia-400/20', bg: 'bg-fuchsia-400/8', text: 'text-fuchsia-300', glow: 'shadow-fuchsia-500/10',dot: 'bg-fuchsia-400' },
+  amber:   { border: 'border-amber-400/20',   bg: 'bg-amber-400/8',   text: 'text-amber-300',   glow: 'shadow-amber-500/10',  dot: 'bg-amber-400' },
+};
+
 function SectionTitle({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
   return (
-    <div className="max-w-3xl">
-      <p className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-1 text-sm font-medium uppercase tracking-[0.3em] text-cyan-200">
+    <div className="max-w-2xl">
+      <span className="section-eyebrow">
+        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block" />
         {eyebrow}
-      </p>
-      <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-        <span className="bg-gradient-to-r from-cyan-200 via-sky-300 to-violet-300 bg-clip-text text-transparent">
-          {title}
-        </span>
+      </span>
+      <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        <span className="gradient-text">{title}</span>
       </h2>
-      <p className="mt-4 text-lg leading-8 text-slate-300">{description}</p>
+      <p className="mt-4 text-base leading-7 text-slate-400">{description}</p>
     </div>
   );
 }
@@ -211,11 +236,15 @@ function ContactCard({
   return (
     <a
       href={href}
-      className="rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-cyan-400/30 hover:bg-cyan-400/10"
+      className="group flex flex-col gap-3 rounded-2xl border border-white/8 bg-white/3 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/25 hover:bg-cyan-400/5 hover:shadow-lg hover:shadow-cyan-500/10"
     >
-      <Icon className="h-5 w-5 text-cyan-300" />
-      <div className="mt-4 text-sm text-slate-400">{label}</div>
-      <div className="mt-1 break-all text-sm font-medium text-white">{value}</div>
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10">
+        <Icon className="h-5 w-5 text-cyan-300" />
+      </div>
+      <div>
+        <div className="text-xs font-medium uppercase tracking-wider text-slate-500">{label}</div>
+        <div className="mt-1 break-all text-sm font-medium text-slate-200">{value}</div>
+      </div>
     </a>
   );
 }
@@ -236,16 +265,18 @@ function ProfileLink({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-slate-200 transition hover:border-cyan-400/30 hover:bg-cyan-400/10"
+      className="group flex items-center justify-between rounded-xl border border-white/8 bg-white/3 px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/25 hover:bg-cyan-400/5"
     >
       <span className="flex items-center gap-3">
-        <Icon className="h-5 w-5 text-cyan-300" />
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+          <Icon className="h-4 w-4 text-cyan-300" />
+        </span>
         <span>
-          <span className="block font-medium text-white">{label}</span>
-          <span className="block text-sm text-slate-400">{note}</span>
+          <span className="block text-sm font-semibold text-white">{label}</span>
+          <span className="block text-xs text-slate-500">{note}</span>
         </span>
       </span>
-      <ArrowUpRight className="h-4 w-4 text-slate-400" />
+      <ArrowUpRight className="h-4 w-4 text-slate-600 transition-all group-hover:text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </a>
   );
 }
@@ -262,204 +293,196 @@ function ProjectLink({
   note: string;
 }) {
   const isPlaceholder = href === '#';
-  const placeholderNote = label === 'Live Demo' ? '' : 'Repository link';
-
   if (isPlaceholder) {
     return (
-      <div className="flex items-center justify-between rounded-2xl border border-dashed border-white/10 bg-slate-950/40 px-4 py-4 text-slate-300 opacity-85">
-        <span className="flex items-center gap-3">
-          <Icon className="h-5 w-5 text-cyan-300" />
-          <span>
-            <span className="block font-medium text-white">{label}</span>
-            <span className="block text-sm text-slate-400">{placeholderNote}</span>
-          </span>
-        </span>
-        <span className="text-xs uppercase tracking-[0.2em] text-slate-500"></span>
+      <div className="flex items-center gap-3 rounded-xl border border-dashed border-white/8 bg-slate-950/30 px-4 py-3 opacity-50">
+        <Icon className="h-4 w-4 text-slate-600" />
+        <span className="text-sm text-slate-500">{label}</span>
+        <span className="ml-auto text-xs text-slate-600">Coming soon</span>
       </div>
     );
   }
-
   return (
     <a
       href={href}
-      target={href === '#' ? undefined : '_blank'}
-      rel={href === '#' ? undefined : 'noreferrer'}
-      className="flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-4 text-slate-200 transition hover:border-cyan-400/30 hover:bg-cyan-400/10"
+      target="_blank"
+      rel="noreferrer"
+      className="group flex items-center gap-3 rounded-xl border border-white/8 bg-white/3 px-4 py-3 transition-all duration-200 hover:border-cyan-400/25 hover:bg-cyan-400/5"
     >
-      <span className="flex items-center gap-3">
-        <Icon className="h-5 w-5 text-cyan-300" />
-        <span>
-          <span className="block font-medium text-white">{label}</span>
-          <span className="block text-sm text-slate-400">{note}</span>
-        </span>
-      </span>
-      <ArrowUpRight className="h-4 w-4 text-slate-400" />
+      <Icon className="h-4 w-4 text-cyan-400" />
+      <span className="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">{label}</span>
+      <ExternalLink className="ml-auto h-3.5 w-3.5 text-slate-600 group-hover:text-cyan-400 transition-colors" />
     </a>
   );
 }
 
 export default function Home() {
   return (
-    <main className="relative isolate">
+    <main className="relative isolate" id="top">
       <ScrollProgress />
       <div className="site-grid" />
       <div className="site-aurora" />
 
-      <header className="sticky top-0 z-50 border-b border-cyan-300/10 bg-slate-950/55 backdrop-blur-2xl">
-        <div className="container mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <Link href="#top" className="flex items-center gap-3">
-            <span className="relative grid h-11 w-11 overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-glow">
-              <Image src={profileImage} alt="Amber Khurshid profile picture" fill className="object-cover" sizes="44px" priority />
+      {/* ─── NAVBAR ─────────────────────────────────── */}
+      <header className="sticky top-0 z-50 border-b border-white/6 bg-slate-950/75 backdrop-blur-2xl">
+        <div className="container mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+          <Link href="#top" className="group flex items-center gap-3">
+            <span className="relative grid h-10 w-10 overflow-hidden rounded-xl border border-white/12 bg-white/5 shadow-glow-sm ring-1 ring-white/5 transition-all duration-300 group-hover:border-cyan-400/30 group-hover:shadow-[0_0_20px_rgba(34,211,238,0.2)]">
+              <Image src={profileImage} alt="Amber Khurshid" fill className="object-cover" sizes="40px" priority />
             </span>
             <span className="hidden sm:block">
               <span className="block text-sm font-semibold text-white">Amber Khurshid</span>
-              <span className="block text-xs text-slate-400">AI Engineer Portfolio</span>
+              <span className="block text-xs font-medium text-slate-500">AI Engineer</span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
-            <a href="#about" className="transition hover:text-cyan-200">About</a>
-            <a href="#education" className="transition hover:text-cyan-200">Education</a>
-            <a href="#experience" className="transition hover:text-cyan-200">Experience</a>
-            <a href="#projects" className="transition hover:text-cyan-200">Projects</a>
-            <a href="#contact" className="transition hover:text-cyan-200">Contact</a>
+          <nav className="hidden items-center gap-8 md:flex">
+            {['About', 'Education', 'Experience', 'Projects', 'Skills', 'Contact'].map((item) => (
+              <a key={item} href={`#${item.toLowerCase()}`} className="nav-link">
+                {item}
+              </a>
+            ))}
           </nav>
 
           <a
             href={`mailto:${contact.email}`}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-200 transition hover:-translate-y-0.5 hover:bg-cyan-400/20"
+            className="btn-primary text-sm"
+            style={{ padding: '0.5rem 1.25rem' }}
           >
-            Email Me
+            Hire Me
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
       </header>
 
-      <section id="top" className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-hero-radial opacity-90" />
-        <div className="absolute left-1/2 top-10 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-500/10 blur-3xl animate-float" />
-        <div className="absolute right-[-4rem] top-32 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl animate-float" style={{ animationDelay: '1.5s' }} />
-        <div className="absolute left-10 bottom-10 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl animate-float" style={{ animationDelay: '3s' }} />
-        <div className="container mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
-          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+      {/* ─── HERO ───────────────────────────────────── */}
+      <section className="relative overflow-hidden py-24 sm:py-32 lg:py-36">
+        {/* Ambient orbs */}
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute left-1/4 top-10 h-96 w-96 -translate-x-1/2 rounded-full bg-cyan-500/8 blur-[100px] animate-float" />
+          <div className="absolute right-1/4 top-20 h-80 w-80 rounded-full bg-violet-500/10 blur-[90px] animate-float" style={{ animationDelay: '2s' }} />
+          <div className="absolute bottom-0 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-emerald-500/6 blur-[80px] animate-float" style={{ animationDelay: '4s' }} />
+        </div>
+
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-16 lg:grid-cols-[1fr_420px] lg:items-center">
             <Reveal>
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-4 py-2 text-sm text-cyan-100 shadow-lg shadow-cyan-500/10">
-                <Sparkles className="h-4 w-4 text-cyan-300" />
-                AI Engineer • Data Science Intern • Machine Learning Developer
-              </div>
-              <h1 className="mt-6 max-w-3xl text-5xl font-bold tracking-tight text-white text-balance sm:text-6xl lg:text-7xl">
-                Amber Khurshid
-                <span className="mt-3 block bg-gradient-to-r from-cyan-300 via-sky-400 to-violet-400 bg-clip-text text-transparent">
-                  Building intelligent systems with AI and ML
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-cyan-400/25 bg-cyan-400/8 px-4 py-2 shadow-lg shadow-cyan-500/10">
+                <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
+                <span className="text-xs font-semibold uppercase tracking-widest text-cyan-300">
+                  AI Engineer · ML Developer · Data Science
                 </span>
+              </div>
+
+              {/* Headline */}
+              <h1 className="mt-7 font-display text-5xl font-bold tracking-tight text-white text-balance sm:text-6xl lg:text-7xl">
+                Amber{' '}
+                <span className="gradient-text">Khurshid</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300 text-balance">
-                BS in Artificial Intelligence graduate from FAST with hands-on experience in Generative AI, machine learning, computer vision, explainable AI, and full-stack AI product development.
+              <p className="mt-4 font-display text-xl font-light text-slate-400 sm:text-2xl">
+                Building intelligent systems with{' '}
+                <span className="font-medium text-white">AI & ML</span>
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-300 to-sky-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:-translate-y-0.5 hover:shadow-cyan-400/30"
-                >
+              {/* Description */}
+              <p className="mt-6 max-w-xl text-base leading-8 text-slate-400 text-balance">
+                BS in Artificial Intelligence graduate from FAST with hands-on experience in Generative AI,
+                machine learning, computer vision, explainable AI, and full-stack AI product development.
+              </p>
+
+              {/* CTAs */}
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a href="#projects" className="btn-primary">
                   View Projects
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-400/10 px-6 py-3 text-sm font-semibold text-violet-100 transition hover:-translate-y-0.5 hover:bg-violet-400/15"
-                >
-                  Contact
+                <a href={`mailto:${contact.email}`} className="btn-secondary">
+                  Get in Touch
                   <Mail className="h-4 w-4" />
                 </a>
               </div>
 
-              <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              {/* Stats */}
+              <div className="mt-12 grid gap-4 sm:grid-cols-3">
                 {[
-                  { label: 'Focus', value: 'AI / ML / CV' },
-                  { label: 'Education', value: 'FAST NUCES' },
-                  { label: 'Availability', value: 'Open to opportunities' },
+                  { label: 'Focus Area', value: 'AI / ML / CV', icon: BrainCircuit },
+                  { label: 'University', value: 'FAST NUCES', icon: GraduationCap },
+                  { label: 'Status', value: 'Open to Opportunities', icon: Zap },
                 ].map((item) => (
-                  <div key={item.label} className="glass rounded-3xl p-5 shadow-xl transition hover:-translate-y-1 hover:border-cyan-300/25">
-                    <div className="text-sm text-cyan-200/80">{item.label}</div>
-                    <div className="mt-2 text-lg font-semibold text-white">{item.value}</div>
+                  <div
+                    key={item.label}
+                    className="flex flex-col gap-2 rounded-2xl border border-white/6 bg-white/3 p-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/20 hover:bg-white/5"
+                  >
+                    <item.icon className="h-4 w-4 text-cyan-400" />
+                    <div className="text-xs font-medium text-slate-500">{item.label}</div>
+                    <div className="text-sm font-semibold text-white leading-tight">{item.value}</div>
                   </div>
                 ))}
               </div>
             </Reveal>
 
-            <Reveal className="lg:pl-10">
-              <div className="relative mx-auto max-w-md">
-                <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-cyan-400/25 via-sky-500/10 to-violet-500/20 blur-2xl" />
-                <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-900/80 p-6 shadow-glow">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            {/* Profile Card */}
+            <Reveal className="lg:pl-4">
+              <div className="relative mx-auto max-w-sm">
+                {/* Glow behind card */}
+                <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-cyan-500/15 via-violet-500/10 to-emerald-500/10 blur-2xl" />
+
+                <div className="relative overflow-hidden rounded-[2rem] border border-white/8 bg-slate-900/80 shadow-glow backdrop-blur-xl">
+                  {/* Card header */}
+                  <div className="flex items-center justify-between border-b border-white/6 px-6 py-4">
                     <div>
-                      <p className="text-sm text-slate-400">Profile Snapshot</p>
-                      <h2 className="text-xl font-semibold text-white">AI Engineer Portfolio</h2>
+                      <p className="text-xs font-medium uppercase tracking-wider text-slate-500">Portfolio</p>
+                      <p className="mt-0.5 text-sm font-semibold text-white">AI Engineer Profile</p>
                     </div>
-                    <div className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300 animate-pulseSoft">
-                      Open for opportunities
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex flex-col items-center rounded-[2rem] border border-white/10 bg-white/5 px-6 py-8 text-center">
-                    <div className="relative h-56 w-56 overflow-hidden rounded-full border border-white/10 bg-slate-950 p-2 shadow-[0_20px_80px_rgba(34,211,238,0.16)] sm:h-64 sm:w-64">
-                      <Image
-                        src={profileImage}
-                        alt="Amber Khurshid profile picture"
-                        fill
-                        className="rounded-full object-cover"
-                        sizes="(max-width: 640px) 224px, 256px"
-                        priority
-                      />
-                    </div>
-                    <div className="mt-5">
-                      <p className="text-sm uppercase tracking-[0.3em] text-cyan-300">Profile Picture</p>
-                      <h3 className="mt-2 text-2xl font-semibold text-white">Amber Khurshid</h3>
-                      <p className="mt-2 text-sm leading-6 text-slate-300">
-                        AI engineer focused on generative AI, machine learning, and computer vision.
-                      </p>
+                    <div className="flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulseSoft" />
+                      <span className="text-xs font-medium text-emerald-300">Available</span>
                     </div>
                   </div>
 
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-3xl border border-cyan-300/20 bg-cyan-300/5 p-4 transition hover:-translate-y-1 hover:bg-cyan-300/10">
-                      <BrainCircuit className="h-6 w-6 text-cyan-300" />
-                      <p className="mt-4 text-sm text-cyan-200/80">Generative AI</p>
-                      <p className="mt-1 font-semibold text-white">LangChain, LangGraph, HuggingFace, Mistral-7B</p>
+                  {/* Profile photo */}
+                  <div className="flex flex-col items-center px-6 py-8">
+                    <div className="relative">
+                      <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-cyan-400 via-sky-500 to-violet-500 opacity-25 blur-sm" />
+                      <div className="relative h-40 w-40 overflow-hidden rounded-full border-2 border-white/10">
+                        <Image
+                          src={profileImage}
+                          alt="Amber Khurshid profile picture"
+                          fill
+                          className="rounded-full object-cover"
+                          sizes="160px"
+                          priority
+                        />
+                      </div>
+                      <div className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border border-cyan-400/30 bg-slate-900">
+                        <BadgeCheck className="h-4 w-4 text-cyan-400" />
+                      </div>
                     </div>
-                    <div className="rounded-3xl border border-violet-300/20 bg-violet-300/5 p-4 transition hover:-translate-y-1 hover:bg-violet-300/10">
-                      <Eye className="h-6 w-6 text-violet-300" />
-                      <p className="mt-4 text-sm text-violet-200/80">Computer Vision</p>
-                      <p className="mt-1 font-semibold text-white">Image-based training, inference, and diagnostics</p>
-                    </div>
-                    <div className="rounded-3xl border border-emerald-300/20 bg-emerald-300/5 p-4 transition hover:-translate-y-1 hover:bg-emerald-300/10">
-                      <Cpu className="h-6 w-6 text-emerald-300" />
-                      <p className="mt-4 text-sm text-emerald-200/80">Machine Learning</p>
-                      <p className="mt-1 font-semibold text-white">Classification, preprocessing, evaluation, deployment</p>
-                    </div>
-                    <div className="rounded-3xl border border-fuchsia-300/20 bg-fuchsia-300/5 p-4 transition hover:-translate-y-1 hover:bg-fuchsia-300/10">
-                      <Bot className="h-6 w-6 text-fuchsia-300" />
-                      <p className="mt-4 text-sm text-fuchsia-200/80">Agentic AI</p>
-                      <p className="mt-1 font-semibold text-white">RAG systems, workflows, automation, and orchestration</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 rounded-3xl border border-white/10 bg-gradient-to-br from-white/8 to-white/3 p-5">
-                    <div className="flex items-center gap-3 text-sm text-slate-300">
-                      <BadgeCheck className="h-4 w-4 text-cyan-300" />
-                      Internship experience in AI / Data Science and Machine Learning
-                    </div>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {['Python', 'TensorFlow', 'Streamlit', 'FastAPI', 'SQL', 'Power BI'].map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300"
-                        >
-                          {item}
+                    <h3 className="mt-5 font-display text-xl font-bold text-white">Amber Khurshid</h3>
+                    <p className="mt-1 text-sm text-slate-400">AI Engineer · FAST NUCES '26</p>
+                    <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+                      {['Python', 'TensorFlow', 'LangChain', 'FastAPI'].map((t) => (
+                        <span key={t} className="rounded-full border border-white/8 bg-white/4 px-2.5 py-0.5 text-xs text-slate-400">
+                          {t}
                         </span>
                       ))}
                     </div>
+                  </div>
+
+                  {/* Expertise grid */}
+                  <div className="grid grid-cols-2 gap-px border-t border-white/6 bg-white/6">
+                    {[
+                      { icon: BrainCircuit, label: 'Gen AI', color: 'text-cyan-400' },
+                      { icon: Eye, label: 'Vision', color: 'text-violet-400' },
+                      { icon: Cpu, label: 'ML', color: 'text-emerald-400' },
+                      { icon: Bot, label: 'Agentic AI', color: 'text-fuchsia-400' },
+                    ].map((item) => (
+                      <div key={item.label} className="flex flex-col items-center gap-2 bg-slate-900/80 py-5 transition-colors hover:bg-slate-900/60">
+                        <item.icon className={`h-5 w-5 ${item.color}`} />
+                        <span className="text-xs font-medium text-slate-400">{item.label}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -468,27 +491,45 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="py-20 sm:py-24">
+      {/* ─── ABOUT ──────────────────────────────────── */}
+      <section id="about" className="py-20 sm:py-28">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionTitle
               eyebrow="About"
               title="Focused on practical AI that solves real problems."
-              description="Amber Khurshid blends academic foundations with hands-on internship and university project experience across AI, data science, machine learning, computer vision, and explainable systems."
+              description="Blending academic foundations with hands-on internship experience across AI, data science, machine learning, computer vision, and explainable systems."
             />
           </Reveal>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
             {[
-              { icon: GraduationCap, title: 'AI graduate', text: 'BS in Artificial Intelligence from FAST, completed in 2026.' },
-              { icon: Briefcase, title: 'Internship experience', text: 'Netsol Technologies and Bytewise Limited experience in AI and ML workflows.' },
-              { icon: Trophy, title: 'Product-oriented builder', text: 'Projects span CPQ, health tech, NLP, computer vision, and cybersecurity.' },
+              {
+                icon: GraduationCap,
+                title: 'AI Graduate',
+                text: 'BS in Artificial Intelligence from FAST NUCES, completed in 2026.',
+                accent: 'cyan',
+              },
+              {
+                icon: Briefcase,
+                title: 'Internship Experience',
+                text: 'Netsol Technologies and Bytewise Limited — hands-on AI and ML workflows.',
+                accent: 'violet',
+              },
+              {
+                icon: Trophy,
+                title: 'Product-Oriented Builder',
+                text: 'Projects spanning CPQ platforms, health tech, NLP, CV, and cybersecurity.',
+                accent: 'emerald',
+              },
             ].map((item, index) => (
-              <Reveal key={item.title} delay={index * 120}>
-                <div className="glass h-full rounded-[1.75rem] p-6 shadow-xl transition hover:-translate-y-1 hover:border-cyan-400/30">
-                  <item.icon className="h-8 w-8 text-cyan-300" />
-                  <h3 className="mt-5 text-xl font-semibold text-white">{item.title}</h3>
-                  <p className="mt-3 leading-7 text-slate-300">{item.text}</p>
+              <Reveal key={item.title} delay={index * 100}>
+                <div className="glass group h-full rounded-2xl p-6 shadow-xl transition-all duration-300 hover:-translate-y-1">
+                  <div className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl border ${accentMap[item.accent].border} ${accentMap[item.accent].bg}`}>
+                    <item.icon className={`h-5 w-5 ${accentMap[item.accent].text}`} />
+                  </div>
+                  <h3 className="text-lg font-semibold text-white">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-400">{item.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -496,30 +537,37 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="education" className="py-20 sm:py-24">
+      {/* ─── EDUCATION ──────────────────────────────── */}
+      <section id="education" className="py-20 sm:py-28">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionTitle
               eyebrow="Education"
               title="Academic foundation in artificial intelligence."
-              description="Coursework covers core computer science, machine learning, and advanced AI topics used throughout the portfolio."
+              description="Coursework covers core computer science, machine learning, and advanced AI topics applied throughout the portfolio."
             />
           </Reveal>
 
-          <div className="mt-10 grid gap-6">
+          <div className="mt-12 grid gap-5">
             {education.map((item, index) => (
-              <Reveal key={item.school} delay={index * 120}>
-                <div className="glass rounded-[1.75rem] p-6 shadow-xl">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <h3 className="text-2xl font-semibold text-white">{item.school}</h3>
-                      <p className="mt-2 text-lg text-cyan-200">{item.degree}</p>
+              <Reveal key={item.school} delay={index * 100}>
+                <div className="glass group rounded-2xl p-7 shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10">
+                        <GraduationCap className="h-6 w-6 text-cyan-300" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-semibold text-white">{item.school}</h3>
+                        <p className="mt-1 font-medium text-cyan-300">{item.degree}</p>
+                      </div>
                     </div>
-                    <span className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300">
+                    <span className="flex-shrink-0 self-start rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-slate-400">
                       {item.period}
                     </span>
                   </div>
-                  <p className="mt-5 leading-8 text-slate-300">{item.details}</p>
+                  <div className="mt-5 h-px bg-white/6" />
+                  <p className="mt-5 text-sm leading-8 text-slate-400">{item.details}</p>
                 </div>
               </Reveal>
             ))}
@@ -527,81 +575,100 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="experience" className="py-20 sm:py-24">
+      {/* ─── EXPERIENCE ─────────────────────────────── */}
+      <section id="experience" className="py-20 sm:py-28">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionTitle
               eyebrow="Experience"
-              title="Internship work across data science, AI, and applied machine learning."
-              description="Hands-on experience building and evaluating systems that use modern AI tools, machine learning pipelines, and practical deployment workflows."
+              title="Internship work across AI, data science, and ML."
+              description="Hands-on experience building systems using modern AI tools, machine learning pipelines, and deployment-ready workflows."
             />
           </Reveal>
 
-          <div className="mt-10 grid gap-6">
-            {experience.map((item, index) => (
-              <Reveal key={item.company} delay={index * 120}>
-                <article className="glass rounded-[1.75rem] p-6 shadow-xl">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <p className="text-sm uppercase tracking-[0.25em] text-cyan-300">{item.period}</p>
-                      <h3 className="mt-2 text-2xl font-semibold text-white">{item.company}</h3>
-                      <p className="mt-1 text-lg text-slate-300">{item.role}</p>
+          <div className="mt-12 grid gap-5">
+            {experience.map((item, index) => {
+              const accent = accentMap[item.color] ?? accentMap.cyan;
+              return (
+                <Reveal key={item.company} delay={index * 100}>
+                  <article className="glass group rounded-2xl p-7 shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="flex items-start gap-4">
+                        <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border ${accent.border} ${accent.bg}`}>
+                          <Briefcase className={`h-5 w-5 ${accent.text}`} />
+                        </div>
+                        <div>
+                          <span className={`text-xs font-semibold uppercase tracking-widest ${accent.text}`}>
+                            {item.period}
+                          </span>
+                          <h3 className="mt-1 text-xl font-bold text-white">{item.company}</h3>
+                          <p className="mt-0.5 text-sm font-medium text-slate-400">{item.role}</p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <ul className="mt-6 grid gap-3 text-slate-200">
-                    {item.bullets.map((bullet) => (
-                      <li key={bullet} className="flex gap-3 leading-7">
-                        <span className="mt-2 h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_18px_rgba(103,232,249,0.55)]" />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            ))}
+                    <div className="mt-5 h-px bg-white/6" />
+                    <ul className="mt-5 space-y-3">
+                      {item.bullets.map((bullet) => (
+                        <li key={bullet} className="flex gap-3 text-sm leading-7 text-slate-400">
+                          <span className={`timeline-dot mt-2 flex-shrink-0 h-1.5 w-1.5 rounded-full ${accent.dot}`} style={{ marginTop: '10px', boxShadow: 'none', width: '6px', height: '6px' }} />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section id="projects" className="py-20 sm:py-24">
+      {/* ─── PROJECTS ───────────────────────────────── */}
+      <section id="projects" className="py-20 sm:py-28">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionTitle
               eyebrow="Projects"
-              title="Selected projects from university and internship work."
-              description="A portfolio of AI-powered applications, machine learning systems, and practical software projects."
+              title="Selected work from university and internships."
+              description="AI-powered applications, machine learning systems, and practical software built from the ground up."
             />
           </Reveal>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="mt-12 grid gap-5 lg:grid-cols-2">
             {projects.map((project, index) => {
               const Icon = project.icon;
+              const accent = accentMap[project.accent] ?? accentMap.cyan;
               return (
-                <Reveal key={project.name} delay={index * 120}>
-                  <article className="glass flex h-full flex-col rounded-[1.75rem] p-6 shadow-xl transition hover:-translate-y-1 hover:border-cyan-400/30">
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-200">
+                <Reveal key={project.name} delay={index * 80}>
+                  <article className="glass group flex h-full flex-col rounded-2xl p-6 shadow-xl transition-all duration-300 hover:-translate-y-1">
+                    {/* Card header */}
+                    <div className="flex items-start justify-between gap-4">
+                      <div className={`flex h-11 w-11 items-center justify-center rounded-xl border ${accent.border} ${accent.bg}`}>
+                        <Icon className={`h-5 w-5 ${accent.text}`} />
+                      </div>
+                      <span className={`rounded-full border ${accent.border} ${accent.bg} px-3 py-1 text-xs font-semibold ${accent.text} uppercase tracking-wide`}>
                         {project.tag}
                       </span>
-                      <Icon className="h-5 w-5 text-cyan-300" />
                     </div>
-                    <h3 className="mt-5 text-2xl font-semibold text-white">{project.name}</h3>
-                    <p className="mt-4 leading-7 text-slate-300">{project.description}</p>
-                    <ul className="mt-6 space-y-3 text-sm text-slate-200">
+
+                    <h3 className="mt-5 text-lg font-bold leading-snug text-white">{project.name}</h3>
+                    <p className="mt-2 text-sm leading-7 text-slate-400">{project.description}</p>
+
+                    <ul className="mt-5 flex-1 space-y-2">
                       {project.bullets.map((bullet) => (
-                        <li key={bullet} className="flex items-start gap-3">
-                          <span className="mt-1 inline-block h-2.5 w-2.5 rounded-full bg-cyan-300" />
+                        <li key={bullet} className="flex items-start gap-2.5 text-sm text-slate-400">
+                          <ChevronRight className={`mt-0.5 h-4 w-4 flex-shrink-0 ${accent.text}`} />
                           <span>{bullet}</span>
                         </li>
                       ))}
                     </ul>
 
-                    <div className="mt-8 grid gap-3">
+                    <div className="mt-6 space-y-2">
                       <ProjectLink
                         icon={Github}
-                        label="GitHub Code"
+                        label="View on GitHub"
                         href={project.codeUrl}
-                        note="GitHub repository"
+                        note="Repository"
                       />
                     </div>
                   </article>
@@ -612,74 +679,96 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="skills" className="py-20 sm:py-24">
+      {/* ─── SKILLS ─────────────────────────────────── */}
+      <section id="skills" className="py-20 sm:py-28">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionTitle
               eyebrow="Technical Skills"
-              title="Tools and technologies used across projects and internships."
-              description="A practical stack centered on Python, AI/ML, visualization, and deployment-friendly tooling."
+              title="Tools and technologies across projects."
+              description="A practical stack centred on Python, AI/ML, visualization, and deployment-ready tooling."
             />
           </Reveal>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {skills.map((group, index) => (
-              <Reveal key={group.title} delay={index * 120}>
-                <div className="glass h-full rounded-[1.75rem] p-6 shadow-xl">
-                  <div className="flex items-center gap-3">
-                    <group.icon className="h-6 w-6 text-cyan-300" />
-                    <h3 className="text-xl font-semibold text-white">{group.title}</h3>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {skills.map((group, index) => {
+              const accent = accentMap[group.accent] ?? accentMap.cyan;
+              return (
+                <Reveal key={group.title} delay={index * 80}>
+                  <div className="glass h-full rounded-2xl p-6 shadow-xl transition-all duration-300 hover:-translate-y-1">
+                    <div className="flex items-center gap-3">
+                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl border ${accent.border} ${accent.bg}`}>
+                        <group.icon className={`h-5 w-5 ${accent.text}`} />
+                      </div>
+                      <h3 className="text-base font-semibold text-white">{group.title}</h3>
+                    </div>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {group.items.map((item) => (
+                        <span key={item} className="skill-tag">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-200"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="py-20 sm:py-24">
+      {/* ─── CERTS + LANGUAGES ──────────────────────── */}
+      <section className="py-20 sm:py-28">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="grid gap-6 lg:grid-cols-2">
-              <div className="glass rounded-[2rem] p-8 shadow-xl">
+            <div className="grid gap-5 lg:grid-cols-2">
+              {/* Certifications */}
+              <div className="glass rounded-2xl p-7 shadow-xl">
                 <div className="flex items-center gap-3">
-                  <FileText className="h-6 w-6 text-cyan-300" />
-                  <h3 className="text-xl font-semibold text-white">Licenses & Certifications</h3>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10">
+                    <FileText className="h-5 w-5 text-cyan-300" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-white">Licenses & Certifications</h3>
                 </div>
-                <div className="mt-6 space-y-3">
+                <div className="mt-6 space-y-2.5">
                   {certifications.map((item, index) => (
-                    <div key={item} className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-slate-200" style={{ transitionDelay: `${index * 100}ms` }}>
+                    <div
+                      key={item}
+                      className="flex items-center gap-3 rounded-xl border border-white/6 bg-white/3 px-4 py-3 text-sm text-slate-300 transition-colors hover:border-cyan-400/15 hover:text-white"
+                    >
+                      <Star className="h-3.5 w-3.5 flex-shrink-0 text-cyan-400" />
                       {item}
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="glass rounded-[2rem] p-8 shadow-xl">
-                <div className="flex items-center gap-3">
-                  <BookOpen className="h-6 w-6 text-cyan-300" />
-                  <h3 className="text-xl font-semibold text-white">Languages</h3>
-                </div>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  {languages.map((item, index) => (
-                    <span key={item} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200">
-                      {item}
-                    </span>
-                  ))}
+              {/* Languages + Summary */}
+              <div className="flex flex-col gap-5">
+                <div className="glass rounded-2xl p-7 shadow-xl">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10">
+                      <BookOpen className="h-5 w-5 text-violet-300" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-white">Languages</h3>
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-2.5">
+                    {languages.map((item) => (
+                      <span key={item} className="rounded-full border border-violet-400/20 bg-violet-400/10 px-4 py-1.5 text-sm font-medium text-violet-200">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="mt-8 rounded-2xl border border-cyan-400/20 bg-cyan-400/10 p-4 text-sm leading-7 text-slate-200">
-                  Strong in collaborative workflows, AI development tools, and building production-minded prototypes.
+                <div className="glass flex-1 rounded-2xl p-7 shadow-xl">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-white">
+                    <BadgeCheck className="h-5 w-5 text-cyan-400" />
+                    Collaboration & Tooling
+                  </div>
+                  <p className="mt-3 text-sm leading-7 text-slate-400">
+                    Strong in collaborative AI development workflows, LLM-based tooling, and building production-minded prototypes with modern agentic frameworks.
+                  </p>
                 </div>
               </div>
             </div>
@@ -687,16 +776,22 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="pb-20 pt-10 sm:pb-24">
+      {/* ─── CONTACT ────────────────────────────────── */}
+      <section id="contact" className="pb-24 pt-10">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="grid gap-6 lg:grid-cols-[1fr_0.85fr]">
-              <div className="glass rounded-[2rem] p-8 shadow-xl sm:p-10">
-                <p className="text-sm font-medium uppercase tracking-[0.3em] text-cyan-300">Contact</p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                  Let’s build something intelligent.
+            <div className="grid gap-5 lg:grid-cols-[1fr_0.8fr]">
+              {/* Left: Main contact */}
+              <div className="glass rounded-2xl p-8 shadow-xl sm:p-10">
+                <span className="section-eyebrow">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block" />
+                  Contact
+                </span>
+                <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  Let&apos;s build something{' '}
+                  <span className="gradient-text">intelligent</span>.
                 </h2>
-                <p className="mt-4 max-w-2xl text-slate-300">
+                <p className="mt-4 text-sm leading-7 text-slate-400">
                   Open to AI engineering, machine learning, data science, and computer vision opportunities.
                 </p>
 
@@ -707,10 +802,11 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-6">
-                <div className="glass rounded-[2rem] p-8 shadow-xl">
-                  <h3 className="text-xl font-semibold text-white">Profiles</h3>
-                  <div className="mt-6 space-y-3">
+              {/* Right: Links & summary */}
+              <div className="flex flex-col gap-5">
+                <div className="glass rounded-2xl p-6 shadow-xl">
+                  <h3 className="text-base font-semibold text-white">Online Profiles</h3>
+                  <div className="mt-4 space-y-2.5">
                     <ProfileLink
                       icon={Linkedin}
                       label="LinkedIn"
@@ -726,10 +822,10 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="glass rounded-[2rem] p-8 shadow-xl">
-                  <h3 className="text-xl font-semibold text-white">Quick Summary</h3>
-                  <p className="mt-3 text-slate-300">
-                    FAST AI graduate with internship experience at Netsol Technologies and Bytewise Limited, and projects spanning generative AI, machine learning, computer vision, and explainable AI.
+                <div className="glass flex-1 rounded-2xl p-6 shadow-xl">
+                  <h3 className="text-base font-semibold text-white">Quick Summary</h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-400">
+                    FAST AI graduate with internship experience at Netsol Technologies and Bytewise Limited, building projects in generative AI, machine learning, computer vision, and explainable AI.
                   </p>
                 </div>
               </div>
@@ -738,10 +834,11 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-white/10 py-8">
-        <div className="container mx-auto flex max-w-7xl flex-col gap-4 px-4 text-sm text-slate-400 sm:px-6 lg:px-8 md:flex-row md:items-center md:justify-between">
-          <p>Built for Amber Khurshid.</p>
-          <p>Designed with Next.js, Tailwind CSS, and TypeScript.</p>
+      {/* ─── FOOTER ─────────────────────────────────── */}
+      <footer className="border-t border-white/6 py-8">
+        <div className="container mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:px-6 lg:px-8 md:flex-row md:items-center md:justify-between">
+          <p className="text-xs text-slate-600">© 2026 Amber Khurshid. All rights reserved.</p>
+          <p className="text-xs text-slate-600">Built with Next.js · Tailwind CSS · TypeScript</p>
         </div>
       </footer>
     </main>
