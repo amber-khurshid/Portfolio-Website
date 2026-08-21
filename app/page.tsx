@@ -199,12 +199,12 @@ const certifications = [
 const languages = ['Urdu', 'English'];
 
 const accentMap: Record<string, { border: string; bg: string; text: string; glow: string; dot: string }> = {
-  cyan:    { border: 'border-cyan-400/20',    bg: 'bg-cyan-400/8',    text: 'text-cyan-300',    glow: 'shadow-cyan-500/10',   dot: 'bg-cyan-400' },
-  violet:  { border: 'border-violet-400/20',  bg: 'bg-violet-400/8',  text: 'text-violet-300',  glow: 'shadow-violet-500/10', dot: 'bg-violet-400' },
-  emerald: { border: 'border-emerald-400/20', bg: 'bg-emerald-400/8', text: 'text-emerald-300', glow: 'shadow-emerald-500/10',dot: 'bg-emerald-400' },
-  sky:     { border: 'border-sky-400/20',     bg: 'bg-sky-400/8',     text: 'text-sky-300',     glow: 'shadow-sky-500/10',    dot: 'bg-sky-400' },
-  fuchsia: { border: 'border-fuchsia-400/20', bg: 'bg-fuchsia-400/8', text: 'text-fuchsia-300', glow: 'shadow-fuchsia-500/10',dot: 'bg-fuchsia-400' },
-  amber:   { border: 'border-amber-400/20',   bg: 'bg-amber-400/8',   text: 'text-amber-300',   glow: 'shadow-amber-500/10',  dot: 'bg-amber-400' },
+  cyan: { border: 'border-cyan-400/20', bg: 'bg-cyan-400/8', text: 'text-cyan-300', glow: 'shadow-cyan-500/10', dot: 'bg-cyan-400' },
+  violet: { border: 'border-violet-400/20', bg: 'bg-violet-400/8', text: 'text-violet-300', glow: 'shadow-violet-500/10', dot: 'bg-violet-400' },
+  emerald: { border: 'border-emerald-400/20', bg: 'bg-emerald-400/8', text: 'text-emerald-300', glow: 'shadow-emerald-500/10', dot: 'bg-emerald-400' },
+  sky: { border: 'border-sky-400/20', bg: 'bg-sky-400/8', text: 'text-sky-300', glow: 'shadow-sky-500/10', dot: 'bg-sky-400' },
+  fuchsia: { border: 'border-fuchsia-400/20', bg: 'bg-fuchsia-400/8', text: 'text-fuchsia-300', glow: 'shadow-fuchsia-500/10', dot: 'bg-fuchsia-400' },
+  amber: { border: 'border-amber-400/20', bg: 'bg-amber-400/8', text: 'text-amber-300', glow: 'shadow-amber-500/10', dot: 'bg-amber-400' },
 };
 
 function SectionTitle({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
@@ -460,7 +460,7 @@ export default function Home() {
                       </div>
                     </div>
                     <h3 className="mt-5 font-display text-xl font-bold text-white">Amber Khurshid</h3>
-                    <p className="mt-1 text-sm text-slate-400">AI Engineer · FAST NUCES '26</p>
+                    <p className="mt-1 text-sm text-slate-400">AI Engineer · FAST NUCES 26</p>
                     <div className="mt-3 flex flex-wrap justify-center gap-1.5">
                       {['Python', 'TensorFlow', 'LangChain', 'FastAPI'].map((t) => (
                         <span key={t} className="rounded-full border border-white/8 bg-white/4 px-2.5 py-0.5 text-xs text-slate-400">
