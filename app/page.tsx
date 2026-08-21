@@ -39,7 +39,8 @@ const contact = {
   location: 'Islamabad, Pakistan',
 };
 
-const profileImage = '/profile_picture.jpeg';
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const profileImage = `${basePath}/profile_picture.jpeg`;
 
 const education = [
   {
