@@ -23,3 +23,10 @@ pnpm dev
 ```bash
 pnpm build
 ```
+
+## GitHub Pages deployment
+
+- Deployment workflow: `.github/workflows/deploy-pages.yml`
+- The site is exported as static files to `out/` and deployed by GitHub Actions.
+- After merging to `main`, enable **Settings → Pages → Source: GitHub Actions**.
+- Live URL: `https://amber-khurshid.github.io/Portfolio-Website/`
